@@ -74,6 +74,8 @@ jobs:
           docker pull ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/breach-checker-backend:$GITHUB_SHA
           docker tag ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/breach-checker-backend:$GITHUB_SHA ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/breach-checker-backend:latest
           docker push ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/breach-checker-backend:latest
+          docker tag ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/breach-checker-frontend:$GITHUB_SHA ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/breach-checker-frontend:latest
+          docker push ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/breach-checker-frontend:latest
 
   verify:
     needs: [build-and-push, build-frontend]
