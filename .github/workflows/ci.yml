@@ -82,11 +82,10 @@ jobs:
       - name: Test dymny - zapytania przez frontend, jak z przeglądarki
         run: |
           curl --fail -sS -o /dev/null http://localhost:8080/
+          curl --fail -sS http://localhost:8080/api/health
           curl --fail -sS -X POST -H "Content-Type: application/json" \
             -d '{"hash":"7c4a8d09ca3762af61e59520943dc26494f8941b"}' \
             http://localhost:8080/api/check | grep '"found":true'
       - name: Logi przy błędzie
         if: failure()
         run: docker compose logs
- 
-  
