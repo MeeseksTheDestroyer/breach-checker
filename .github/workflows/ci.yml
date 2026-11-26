@@ -69,11 +69,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       - name: Logowanie do GHCR
         run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
-      - name: Nadanie tagu "latest" dla backendu
+      - name: Nadanie tagu "latest" dla backendu i frontend i publikacja
         run: |
           docker pull ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/breach-checker-backend:$GITHUB_SHA
           docker tag ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/breach-checker-backend:$GITHUB_SHA ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/breach-checker-backend:latest
           docker push ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/breach-checker-backend:latest
+          docker pull ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/breach-checker-frontend:$GITHUB_SHA
           docker tag ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/breach-checker-frontend:$GITHUB_SHA ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/breach-checker-frontend:latest
           docker push ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/breach-checker-frontend:latest
 
