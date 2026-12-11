@@ -1,8 +1,13 @@
 from datetime import datetime, timezone
 
 from flask import Flask, jsonify, request
+from prometheus_client import CONTENT_TYPE_LATEST, Counter, generate_latest
 
 app = Flask(__name__)
+
+# Licznik dla Prometheusa (eksportowany jako log_attempts_total). Jedyna etykieta to found
+# (dwie wartości) - prefiks skrótu zostaje tylko w logu, nie w metrykach
+ATTEMPTS = Counter("log_attempts", "Liczba prób sprawdzenia hasła zapisanych przez usługę log", ["found"])
 
 @app.post("/log")
 def log_attempt():
@@ -14,7 +19,13 @@ def log_attempt():
         "found": bool(data.get("found")),
     }
     print(f"log: {entry}", flush=True)
+    ATTEMPTS.labels(found="true" if entry["found"] else "false").inc()
     return jsonify({"status": "logged"}), 201
+
+@app.get("/metrics")
+def metrics():
+    # Format tekstowy, który co scrape_interval odczytuje Prometheus
+    return generate_latest(), 200, {"Content-Type": CONTENT_TYPE_LATEST}
 
 @app.get("/health")
 def health():
